@@ -18,9 +18,7 @@ export async function POST(req) {
     const buffer = Buffer.from(arrayBuffer);
     const base64Image = buffer.toString("base64");
 
-    // 3. Initialize the model (Gemini 1.5 Flash is fast and good for images)
-// Use the specific stable version 'gemini-1.5-flash-001'
-// 'gemini-flash-latest' points to the stable 1.5 Flash model which has high limits
+    // 3. Select the Gemini model
 const model = genAI.getGenerativeModel({ model: "gemini-flash-latest" });
 
     // 4. Send image and prompt to Gemini
